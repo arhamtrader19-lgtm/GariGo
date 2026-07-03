@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Renters — GariGo | Rent Premium Verified Cars</title>
+  <meta name="description" content="Rent fully insured, GPS-tracked premium cars instantly across Pakistan. Browse 5,000+ verified vehicles on GariGo."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="owners.html" class="nav-link">Owners</a>
+      <a href="renters.html" class="nav-link active">Renters</a>
+      <a href="booking.html" class="nav-link">Book Now</a>
+      <a href="insurance.html" class="nav-link">Insurance</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="background:linear-gradient(to bottom, rgba(56,189,248,0.08) 0%, transparent 100%);">
+  <div class="page-header-inner">
+    <div class="badge badge-blue reveal" style="margin:0 auto 20px;width:fit-content;">🚘 For Renters</div>
+    <h1 class="section-title reveal delay-1" style="font-size:clamp(2.5rem,5vw,5rem);">Rent the <span style="color:var(--sky);">Perfect Car</span><br/>Anywhere in Pakistan</h1>
+    <p class="section-desc reveal delay-2 mx-auto text-center">Choose from 5,000+ verified, insured, and thoroughly inspected cars. Instant booking, zero paperwork.</p>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:32px;" class="reveal delay-3">
+      <a href="booking.html" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,var(--sky),#0284c7);border-color:transparent;">Browse Cars →</a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg" style="border-color:rgba(56,189,248,0.3);color:var(--sky);">See How It Works</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHY RENT WITH US -->
+<section class="section">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Benefits</div>
+    <h2 class="section-title reveal delay-1 text-center">Why Rent With GariGo?</h2>
+    <div class="features-grid" style="margin-top:48px;">
+      <div class="feature-card reveal"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">🛡️</div><h3 class="feature-title">Fully Insured</h3><p class="feature-desc">Every trip is covered by EFU comprehensive insurance. Drive with complete peace of mind.</p></div>
+      <div class="feature-card reveal delay-1"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">⚡</div><h3 class="feature-title">Instant Booking</h3><p class="feature-desc">No calls, no waiting. Find a car, book it on the app, and drive away in minutes.</p></div>
+      <div class="feature-card reveal delay-2"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">✅</div><h3 class="feature-title">Verified Cars</h3><p class="feature-desc">Every car passes a 50-point inspection before listing. Guaranteed clean and well-maintained.</p></div>
+      <div class="feature-card reveal delay-3"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">💳</div><h3 class="feature-title">Flexible Payments</h3><p class="feature-desc">Pay via card, JazzCash, EasyPaisa, or cash. Secure checkout for every booking.</p></div>
+      <div class="feature-card reveal delay-4"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">🆘</div><h3 class="feature-title">24/7 Support</h3><p class="feature-desc">Emergency roadside assistance and customer support available round the clock.</p></div>
+      <div class="feature-card reveal delay-5"><div class="feature-icon" style="background:rgba(56,189,248,0.1);color:var(--sky);">🗺️</div><h3 class="feature-title">Anywhere Delivery</h3><p class="feature-desc">Get the car delivered to your doorstep, airport, or hotel for a small extra fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RENTER FLOW -->
+<section id="how-it-works" class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Renter Journey</div>
+    <h2 class="section-title reveal delay-1 text-center">4 Steps to Your Journey</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:48px;">
+      <div class="glass-card text-center reveal" style="padding:40px 24px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--sky),#0284c7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 20px;font-weight:700;">1</div>
+        <h3 class="feature-title">Verify Profile</h3>
+        <p class="feature-desc">Upload your CNIC and valid driving license. Get verified in under 5 minutes.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-1" style="padding:40px 24px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--sky),#0284c7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 20px;font-weight:700;">2</div>
+        <h3 class="feature-title">Book a Car</h3>
+        <p class="feature-desc">Search cars near you, select dates, and book instantly. No paperwork.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-2" style="padding:40px 24px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--sky),#0284c7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 20px;font-weight:700;">3</div>
+        <h3 class="feature-title">Pick Up</h3>
+        <p class="feature-desc">Meet the owner or get it delivered. Inspect the car and take the keys.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-3" style="padding:40px 24px;">
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--sky),#0284c7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 20px;font-weight:700;">4</div>
+        <h3 class="feature-title">Enjoy & Return</h3>
+        <p class="feature-desc">Drive safely with full insurance. Return the car and leave a review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section"><div class="container"><div class="cta-banner reveal" style="background:linear-gradient(135deg, rgba(2,132,199,0.2) 0%, rgba(15,23,42,0.9) 100%);border-color:rgba(56,189,248,0.3);"><div class="cta-glow" style="background:rgba(56,189,248,0.2);"></div><div style="position:relative;z-index:1;"><h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:900;margin-bottom:16px;">Book Your Ride Today</h2><p style="font-size:1.1rem;color:rgba(255,255,255,0.7);margin-bottom:32px;">Over 5,000 cars waiting for you across Pakistan.</p><a href="booking.html" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,var(--sky),#0284c7);border-color:transparent;">Browse Cars →</a></div></div></div></section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo. All rights reserved.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

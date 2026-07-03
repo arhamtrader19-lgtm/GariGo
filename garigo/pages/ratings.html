@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ratings & Reviews — GariGo</title>
+  <meta name="description" content="See what our community says about GariGo. Real ratings from verified renters and car owners across Pakistan."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    .rating-stat { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+    .rating-bar-bg { flex:1; height:8px; background:var(--white10); border-radius:4px; overflow:hidden; }
+    .rating-bar-fill { height:100%; background:var(--primary); }
+  </style>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="renters.html" class="nav-link">Renters</a>
+      <a href="ratings.html" class="nav-link active">Ratings</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Now</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:60px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4.5rem);">Community <span class="gradient-text">Trust</span></h1>
+    <p class="section-desc reveal delay-1 mx-auto text-center">Over 50,000 trips completed with a 4.9/5 average rating.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split-grid" style="align-items:flex-start;">
+      <!-- Summary Stats -->
+      <div class="glass-card reveal" style="position:sticky;top:100px;">
+        <div style="font-family:var(--font-display);font-size:4rem;font-weight:900;line-height:1;margin-bottom:8px;">4.9</div>
+        <div style="color:var(--primary);font-size:1.5rem;margin-bottom:4px;">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:0.875rem;color:var(--white50);margin-bottom:24px;">Based on 12,450 verified reviews</div>
+        
+        <div>
+          <div class="rating-stat">
+            <span style="width:20px;font-size:0.8rem;">5★</span>
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:90%;"></div></div>
+          </div>
+          <div class="rating-stat">
+            <span style="width:20px;font-size:0.8rem;">4★</span>
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:8%;"></div></div>
+          </div>
+          <div class="rating-stat">
+            <span style="width:20px;font-size:0.8rem;">3★</span>
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:1.5%;"></div></div>
+          </div>
+          <div class="rating-stat">
+            <span style="width:20px;font-size:0.8rem;">2★</span>
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:0.3%;"></div></div>
+          </div>
+          <div class="rating-stat">
+            <span style="width:20px;font-size:0.8rem;">1★</span>
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:0.2%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review List -->
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="review-card reveal delay-1">
+          <div class="stars" style="margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+          <h4 style="font-weight:700;margin-bottom:8px;">Best rental experience in Lahore</h4>
+          <p class="review-text">Rented a Civic for a wedding. The car was spotless, the owner was polite, and the InstaBook feature made everything seamless. Highly recommend GariGo!</p>
+          <div class="review-author" style="margin-top:16px;">
+            <div class="review-avatar">OM</div>
+            <div>
+              <div class="review-name">Osman Malik</div>
+              <div class="review-role">Verified Renter · 1 week ago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal delay-2">
+          <div class="stars" style="margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+          <h4 style="font-weight:700;margin-bottom:8px;">Great passive income</h4>
+          <p class="review-text">I was skeptical at first, but listing my Corolla on GariGo has been amazing. The GPS tracker gives me peace of mind, and the payouts are always on time.</p>
+          <div class="review-author" style="margin-top:16px;">
+            <div class="review-avatar">ZA</div>
+            <div>
+              <div class="review-name">Zain Ali</div>
+              <div class="review-role">Verified Owner · 2 weeks ago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal delay-3">
+          <div class="stars" style="margin-bottom:12px;">⭐⭐⭐⭐⭐</div>
+          <h4 style="font-weight:700;margin-bottom:8px;">EFU Insurance saved the day</h4>
+          <p class="review-text">Someone scratched the car while it was parked. I panicked, but GariGo's support handled it with EFU immediately. I wasn't charged a single rupee. Incredible service.</p>
+          <div class="review-author" style="margin-top:16px;">
+            <div class="review-avatar">FZ</div>
+            <div>
+              <div class="review-name">Fatima Zahra</div>
+              <div class="review-role">Verified Renter · 1 month ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>

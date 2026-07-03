@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — GariGo</title>
+  <meta name="description" content="Frequently Asked Questions about GariGo's car rental platform."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    .faq-container { max-width:800px; margin:0 auto; }
+    .faq-category { font-family:var(--font-display); font-size:1.5rem; margin:40px 0 20px; color:var(--primary); }
+    .faq-item { background:var(--white05); border:1px solid var(--glass-border); border-radius:var(--r-lg); margin-bottom:16px; overflow:hidden; }
+    .faq-question { padding:20px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-answer { padding:0 20px; max-height:0; overflow:hidden; transition:all 0.3s ease; color:var(--white70); font-size:0.9rem; }
+    .faq-item.open .faq-answer { padding:0 20px 20px; max-height:300px; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); }
+    .faq-icon { transition:transform 0.3s ease; font-size:1.2rem; color:var(--primary); }
+  </style>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="support.html" class="nav-link">Support</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:40px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4.5rem);">Frequently Asked <span class="gradient-text">Questions</span></h1>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container faq-container reveal delay-1">
+    
+    <h2 class="faq-category">For Renters</h2>
+    
+    <div class="faq-item">
+      <div class="faq-question">What documents do I need to rent a car?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">You need a valid CNIC and a valid Pakistani driving license. You'll also need to pass a quick AI face scan during registration.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">Are the cars insured?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Yes, 100%. Every single trip booked on GariGo is automatically covered by a comprehensive EFU insurance policy that protects against theft, accidents, and third-party liabilities.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">How do I pay?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">You can pay securely via the app using JazzCash, EasyPaisa, Debit/Credit Cards, or Bank Transfer. Cash payments on delivery are also supported for verified users.</div>
+    </div>
+
+    <h2 class="faq-category">For Owners</h2>
+    
+    <div class="faq-item">
+      <div class="faq-question">Who installs the GPS tracker?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">GariGo's certified technicians will come to your location and install our enterprise-grade GPS tracker for free once your car is approved.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">When do I get paid?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Earnings are automatically credited to your linked bank account within 24 hours of a trip's completion.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">What happens if my car gets damaged?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Don't worry. Our EFU comprehensive insurance covers all damages during a trip. We handle the entire claim process for you, ensuring your car is repaired at authorized workshops.</div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>

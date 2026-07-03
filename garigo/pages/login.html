@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — GariGo | Sign In to Your Account</title>
+  <meta name="description" content="Sign in to GariGo to access your bookings, manage your cars, and track your trips across Pakistan."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<div class="auth-page">
+  <div class="auth-bg"></div>
+
+  <!-- Back to home -->
+  <a href="../index.html" style="position:fixed;top:24px;left:24px;z-index:100;display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--white70);transition:color 0.2s;">← Back to GariGo</a>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🚗</div>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to your GariGo account</p>
+    </div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Phone Number or Email</label>
+        <div class="form-input-wrapper">
+          <input type="text" class="form-input" placeholder="+92 300 1234567 or email@example.com" id="login-id" required autocomplete="username"/>
+          <span class="form-input-icon">📱</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrapper">
+          <input type="password" class="form-input" placeholder="Enter your password" id="login-pass" required autocomplete="current-password"/>
+          <span class="form-input-icon" id="pw-toggle" onclick="togglePw()" style="cursor:none;">👁️</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;cursor:none;">
+          <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px;"/> Remember me
+        </label>
+        <a href="#" style="font-size:0.875rem;color:var(--primary);">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg" id="login-btn">Sign In</button>
+
+      <!-- OTP Option -->
+      <div style="text-align:center;margin-top:16px;">
+        <button type="button" class="btn btn-ghost w-full" onclick="showOTP()">📱 Sign in with OTP instead</button>
+      </div>
+
+      <div class="form-divider"><span>or continue with</span></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <button type="button" class="social-btn">🌐 Google</button>
+        <button type="button" class="social-btn">📘 Facebook</button>
+      </div>
+    </form>
+
+    <!-- OTP Form (hidden by default) -->
+    <div id="otp-section" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" placeholder="+92 300 1234567" id="otp-phone"/>
+      </div>
+      <button type="button" class="btn btn-primary w-full" onclick="sendOTP()">Send OTP</button>
+      <div id="otp-input-group" style="display:none;margin-top:16px;">
+        <label class="form-label">Enter OTP</label>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:8px;">
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+          <input type="text" maxlength="1" class="form-input" style="width:52px;height:52px;text-align:center;font-size:1.4rem;font-weight:700;padding:0;"/>
+        </div>
+        <button type="button" class="btn btn-primary w-full" style="margin-top:16px;" onclick="verifyOTP()">Verify OTP</button>
+      </div>
+      <button type="button" class="btn btn-ghost" style="margin-top:12px;width:100%;" onclick="showLogin()">← Back to Password Login</button>
+    </div>
+
+    <p style="text-align:center;font-size:0.875rem;color:var(--white50);margin-top:24px;">
+      Don't have an account? <a href="register.html" style="color:var(--primary);font-weight:600;">Create one free →</a>
+    </p>
+
+    <!-- Security badges -->
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+      <div class="footer-badge">🔒 256-bit SSL</div>
+      <div class="footer-badge">🛡️ Secure Login</div>
+      <div class="footer-badge">✅ OTP Verified</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  btn.innerHTML = '<div class="spinner"></div> Signing in...';
+  btn.disabled = true;
+  setTimeout(() => {
+    window.location.href = 'dashboard.html';
+  }, 1500);
+}
+function togglePw() {
+  const input = document.getElementById('login-pass');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+function showOTP() {
+  document.getElementById('login-form').style.display = 'none';
+  document.getElementById('otp-section').style.display = 'block';
+}
+function showLogin() {
+  document.getElementById('login-form').style.display = 'block';
+  document.getElementById('otp-section').style.display = 'none';
+}
+function sendOTP() {
+  document.getElementById('otp-input-group').style.display = 'block';
+  alert('OTP sent to your phone number!');
+}
+function verifyOTP() {
+  window.location.href = 'dashboard.html';
+}
+// OTP auto-focus next input
+document.querySelectorAll('#otp-input-group input').forEach((input, i, arr) => {
+  input.addEventListener('input', () => {
+    if (input.value && i < arr.length - 1) arr[i+1].focus();
+  });
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

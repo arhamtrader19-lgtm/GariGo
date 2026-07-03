@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GariGo — Pakistan's Safest Premium Car Rental Platform</title>
+  <meta name="description" content="GariGo is Pakistan's #1 premium car rental platform. Rent verified cars instantly, with full EFU insurance, GPS tracking, and 24/7 support. Lahore, Karachi, Islamabad." />
+  <meta name="keywords" content="car rental Pakistan, rent a car Lahore, rent a car Karachi, GariGo, premium car rental" />
+  <meta property="og:title" content="GariGo — Pakistan's Safest Premium Car Rental" />
+  <meta property="og:description" content="Rent premium verified cars with full insurance coverage across Pakistan." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="nprogress-bar"></div>
+
+<!-- Particle Background -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Page Transition -->
+<div class="page-transition-overlay"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚗</div>
+      <span class="nav-logo-text">Gari<span>Go</span></span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+
+      <div class="nav-dropdown">
+        <a class="nav-link" href="#">Services ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="pages/owners.html"  class="nav-dropdown-item">🏠 For Owners</a>
+          <a href="pages/renters.html" class="nav-dropdown-item">🚘 For Renters</a>
+          <a href="pages/booking.html" class="nav-dropdown-item">⚡ Instant Booking</a>
+          <a href="pages/gps.html"     class="nav-dropdown-item">📡 GPS Tracking</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a class="nav-link" href="#">Safety ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="pages/insurance.html" class="nav-dropdown-item">🛡️ Insurance</a>
+          <a href="pages/safety.html"    class="nav-dropdown-item">🔒 Safety</a>
+          <a href="pages/emergency.html" class="nav-dropdown-item">🆘 Emergency</a>
+        </div>
+      </div>
+
+      <a href="pages/ratings.html"      class="nav-link">Ratings</a>
+      <a href="pages/how-it-works.html" class="nav-link">How It Works</a>
+      <a href="pages/about.html"        class="nav-link">About</a>
+
+      <div class="nav-dropdown">
+        <a class="nav-link" href="#">Help ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="pages/support.html" class="nav-dropdown-item">💬 Support</a>
+          <a href="pages/faq.html"     class="nav-dropdown-item">❓ FAQ</a>
+          <a href="pages/contact.html" class="nav-dropdown-item">📞 Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">☀️</button>
+      <a href="pages/login.html"    class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"              class="mobile-nav-link">🏠 Home</a>
+  <a href="pages/owners.html"       class="mobile-nav-link">👤 For Owners</a>
+  <a href="pages/renters.html"      class="mobile-nav-link">🚘 For Renters</a>
+  <a href="pages/booking.html"      class="mobile-nav-link">⚡ Instant Booking</a>
+  <a href="pages/insurance.html"    class="mobile-nav-link">🛡️ Insurance</a>
+  <a href="pages/gps.html"          class="mobile-nav-link">📡 GPS Tracking</a>
+  <a href="pages/safety.html"       class="mobile-nav-link">🔒 Safety</a>
+  <a href="pages/emergency.html"    class="mobile-nav-link">🆘 Emergency</a>
+  <a href="pages/ratings.html"      class="mobile-nav-link">⭐ Ratings</a>
+  <a href="pages/how-it-works.html" class="mobile-nav-link">❓ How It Works</a>
+  <a href="pages/about.html"        class="mobile-nav-link">ℹ️ About</a>
+  <a href="pages/support.html"      class="mobile-nav-link">💬 Support</a>
+  <a href="pages/faq.html"          class="mobile-nav-link">📋 FAQ</a>
+  <a href="pages/contact.html"      class="mobile-nav-link">📞 Contact</a>
+  <div style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+    <a href="pages/login.html"    class="btn btn-outline w-full">Sign In</a>
+    <a href="pages/register.html" class="btn btn-primary w-full">Get Started Free</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero">
+  <!-- Hyperspeed Canvas Background -->
+  <div id="hyperspeed-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <!-- Text Side -->
+    <div class="hero-text">
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Pakistan's #1 Verified Car Rental
+      </div>
+
+      <h1 class="hero-headline reveal delay-1">
+        Pakistan's<br/>
+        <span class="line-red">Safest</span> Premium<br/>
+        Car Rental Platform
+      </h1>
+
+      <p class="hero-sub reveal delay-2">
+        Rent verified, fully insured cars instantly across Pakistan.
+        GPS-tracked. EFU covered. Zero hassle. Trusted by 50,000+ customers.
+      </p>
+
+      <div class="hero-cta reveal delay-3">
+        <a href="pages/booking.html" class="btn btn-primary btn-lg">
+          🚗 Rent a Car
+        </a>
+        <a href="pages/owners.html" class="btn btn-outline btn-lg">
+          💰 List Your Car
+        </a>
+        <button class="btn btn-ghost" onclick="openDemo()">
+          ▶ Watch Demo
+        </button>
+      </div>
+
+      <div class="hero-stats reveal delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="5000" data-suffix="+">0</div>
+          <div class="hero-stat-label">Verified Cars</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="50000" data-suffix="+">0</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="32" data-suffix="+">0</div>
+          <div class="hero-stat-label">Cities</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="100" data-suffix="%">0</div>
+          <div class="hero-stat-label">Insurance Covered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Car Side -->
+    <div class="hero-visual">
+      <div class="hero-3d-wrapper">
+        <canvas id="hero-car-canvas"></canvas>
+
+        <!-- Float Cards -->
+        <div class="hero-float-card" style="top:8%;right:-5%;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;background:rgba(220,38,38,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;">🛡️</div>
+            <div>
+              <div style="font-size:0.75rem;font-weight:700;">EFU Insured</div>
+              <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">Full Coverage Active</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-float-card" style="bottom:15%;left:-5%;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;background:rgba(56,189,248,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;">📡</div>
+            <div>
+              <div style="font-size:0.75rem;font-weight:700;">Live GPS Tracking</div>
+              <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">Lahore, Punjab · Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;animation:float-card 2s ease-in-out infinite;">
+    <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;">Scroll to explore</div>
+    <div style="width:2px;height:40px;background:linear-gradient(to bottom, rgba(220,38,38,0.8), transparent);border-radius:2px;"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     STATS SECTION
+════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="5000" data-suffix="+">0</div>
+        <div class="stat-label">Verified Cars</div>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <div class="stat-num" data-count="50000" data-suffix="+">0</div>
+        <div class="stat-label">Trips Completed</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-num" data-count="32" data-suffix=" Cities">0</div>
+        <div class="stat-label">Across Pakistan</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-num" data-count="100" data-suffix="%">0</div>
+        <div class="stat-label">Insurance Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     TRUSTED COMPANIES MARQUEE
+════════════════════════════════════════════ -->
+<section class="section-sm" style="background:var(--dark2);border-bottom:1px solid var(--glass-border);">
+  <div class="container text-center" style="margin-bottom:32px;">
+    <p class="body-sm text-muted" style="text-transform:uppercase;letter-spacing:0.1em;">Trusted by 500+ companies across Pakistan</p>
+  </div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>🏢</span> PTCL</div>
+      <div class="marquee-item"><span>🏦</span> HBL Bank</div>
+      <div class="marquee-item"><span>🏥</span> Shaukat Khanum</div>
+      <div class="marquee-item"><span>🎓</span> LUMS</div>
+      <div class="marquee-item"><span>📱</span> Jazz</div>
+      <div class="marquee-item"><span>🏭</span> Engro</div>
+      <div class="marquee-item"><span>✈️</span> PIA</div>
+      <div class="marquee-item"><span>🛒</span> Daraz</div>
+      <div class="marquee-item"><span>🏗️</span> Bahria Town</div>
+      <div class="marquee-item"><span>🔵</span> Telenor</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span>🏢</span> PTCL</div>
+      <div class="marquee-item"><span>🏦</span> HBL Bank</div>
+      <div class="marquee-item"><span>🏥</span> Shaukat Khanum</div>
+      <div class="marquee-item"><span>🎓</span> LUMS</div>
+      <div class="marquee-item"><span>📱</span> Jazz</div>
+      <div class="marquee-item"><span>🏭</span> Engro</div>
+      <div class="marquee-item"><span>✈️</span> PIA</div>
+      <div class="marquee-item"><span>🛒</span> Daraz</div>
+      <div class="marquee-item"><span>🏗️</span> Bahria Town</div>
+      <div class="marquee-item"><span>🔵</span> Telenor</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FEATURES SECTION
+════════════════════════════════════════════ -->
+<section class="section bg-dots">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag reveal">Why GariGo</div>
+      <h2 class="section-title reveal delay-1">Everything You Need<br/>in One Platform</h2>
+      <p class="section-desc reveal delay-2 mx-auto">From instant booking to full insurance coverage — GariGo brings the future of car rental to Pakistan.</p>
+    </div>
+
+    <div class="features-grid" style="margin-top:64px;">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛡️</div>
+        <h3 class="feature-title">EFU Insurance Coverage</h3>
+        <p class="feature-desc">Every ride is backed by comprehensive EFU insurance. Theft, accident, fire, flood — all covered.</p>
+      </div>
+      <div class="feature-card reveal delay-1">
+        <div class="feature-icon">📡</div>
+        <h3 class="feature-title">Real-Time GPS Tracking</h3>
+        <p class="feature-desc">Know where your car is at every second. Live location sharing, SOS alerts, route history.</p>
+      </div>
+      <div class="feature-card reveal delay-2">
+        <div class="feature-icon">✅</div>
+        <h3 class="feature-title">Verified Users Only</h3>
+        <p class="feature-desc">CNIC verification, license checks, AI face recognition, and background screening for every user.</p>
+      </div>
+      <div class="feature-card reveal delay-3">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Instant Booking</h3>
+        <p class="feature-desc">Book any verified car in under 2 minutes. Choose dates, pay securely, and drive instantly.</p>
+      </div>
+      <div class="feature-card reveal delay-4">
+        <div class="feature-icon">💳</div>
+        <h3 class="feature-title">Multiple Payment Methods</h3>
+        <p class="feature-desc">JazzCash, EasyPaisa, Visa, MasterCard, bank transfer, or cash — we accept everything.</p>
+      </div>
+      <div class="feature-card reveal delay-5">
+        <div class="feature-icon">💰</div>
+        <h3 class="feature-title">Earn With Your Car</h3>
+        <p class="feature-desc">List your car and earn up to PKR 80,000/month. We handle bookings, insurance, and payments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════ -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag reveal">Simple Process</div>
+      <h2 class="section-title reveal delay-1">How GariGo Works</h2>
+      <p class="section-desc reveal delay-2 mx-auto">Get on the road in minutes with our frictionless 4-step process.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;" class="hiw-grid">
+      <div class="glass-card text-center reveal">
+        <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px;box-shadow:0 0 30px var(--primary-glow);">1</div>
+        <h3 class="feature-title">Create Account</h3>
+        <p class="feature-desc">Sign up & verify your CNIC, license, and identity in minutes.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-1">
+        <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px;box-shadow:0 0 30px var(--primary-glow);">2</div>
+        <h3 class="feature-title">Search & Select</h3>
+        <p class="feature-desc">Browse 5,000+ verified cars near you. Filter by type, price, and city.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-2">
+        <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px;box-shadow:0 0 30px var(--primary-glow);">3</div>
+        <h3 class="feature-title">Book & Pay</h3>
+        <p class="feature-desc">Book instantly, pay securely. Insurance and GPS activate automatically.</p>
+      </div>
+      <div class="glass-card text-center reveal delay-3">
+        <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px;box-shadow:0 0 30px var(--primary-glow);">4</div>
+        <h3 class="feature-title">Drive & Return</h3>
+        <p class="feature-desc">Pick up your car, enjoy the journey, return hassle-free and rate your experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     OWNER VS RENTER SPLIT
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;" class="split-grid">
+      <!-- Owner Card -->
+      <div class="glass-card reveal" style="background:linear-gradient(135deg,rgba(220,38,38,0.08),var(--glass-bg));border-color:rgba(220,38,38,0.2);">
+        <div class="badge badge-red" style="margin-bottom:24px;">For Car Owners</div>
+        <h2 class="heading-1" style="margin-bottom:16px;">Turn Your Car Into <span class="text-red">Income</span></h2>
+        <p class="body-lg text-muted" style="margin-bottom:32px;">List your car on GariGo and earn up to <strong style="color:var(--white);">PKR 80,000/month</strong>. We handle everything — bookings, insurance, payments.</p>
+        <ul style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px;">
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Full EFU insurance for your car</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> GPS tracker installed free</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Automated payment transfers</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Owner dashboard with analytics</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Only verified renters access your car</li>
+        </ul>
+        <a href="pages/owners.html" class="btn btn-primary btn-lg w-full">List Your Car →</a>
+      </div>
+
+      <!-- Renter Card -->
+      <div class="glass-card reveal delay-2" style="background:linear-gradient(135deg,rgba(56,189,248,0.06),var(--glass-bg));border-color:rgba(56,189,248,0.15);">
+        <div class="badge badge-blue" style="margin-bottom:24px;">For Renters</div>
+        <h2 class="heading-1" style="margin-bottom:16px;">Rent the <span style="color:var(--sky);">Perfect Car</span> Anywhere</h2>
+        <p class="body-lg text-muted" style="margin-bottom:32px;">Choose from 5,000+ verified cars across 32 cities. Every car is insured, GPS-tracked, and inspected.</p>
+        <ul style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px;">
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Instant booking, no paperwork</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Full insurance activated on booking</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> 24/7 roadside assistance</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> JazzCash, EasyPaisa, card payment</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="color:#34d399;font-size:1.1rem;">✓</span> Emergency SOS & support 24/7</li>
+        </ul>
+        <a href="pages/booking.html" class="btn btn-outline btn-lg w-full" style="border-color:rgba(56,189,248,0.3);color:var(--sky);">Rent a Car Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     INSURANCE HIGHLIGHT
+════════════════════════════════════════════ -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;" class="split-grid">
+      <div>
+        <div class="section-tag reveal">Powered by EFU Insurance</div>
+        <h2 class="section-title reveal delay-1">Complete Protection<br/>on Every Ride</h2>
+        <p class="section-desc reveal delay-2" style="margin-bottom:32px;">GariGo is Pakistan's only car rental platform with built-in EFU comprehensive insurance — activated automatically on every booking.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
+          <div class="reveal delay-3" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">🛡️</span><span style="font-size:0.875rem;">Theft Coverage</span></div>
+          <div class="reveal delay-3" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">💥</span><span style="font-size:0.875rem;">Accident Coverage</span></div>
+          <div class="reveal delay-4" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">🔥</span><span style="font-size:0.875rem;">Fire & Flood</span></div>
+          <div class="reveal delay-4" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">🏥</span><span style="font-size:0.875rem;">Medical Emergency</span></div>
+          <div class="reveal delay-5" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">🚛</span><span style="font-size:0.875rem;">Roadside Assistance</span></div>
+          <div class="reveal delay-5" style="display:flex;align-items:center;gap:8px;"><span style="color:var(--primary);">⚖️</span><span style="font-size:0.875rem;">Third Party Liability</span></div>
+        </div>
+        <a href="pages/insurance.html" class="btn btn-primary reveal delay-6">Explore Insurance →</a>
+      </div>
+      <div class="reveal-right">
+        <div class="neumorphic" style="padding:40px;text-align:center;">
+          <div style="font-size:5rem;margin-bottom:16px;">🛡️</div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--primary);margin-bottom:8px;">PKR 2,000,000</div>
+          <div style="font-size:0.875rem;color:var(--white70);margin-bottom:24px;">Maximum Coverage Per Trip</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;padding:12px;background:var(--white05);border-radius:8px;">
+              <span style="font-size:0.875rem;color:var(--white70);">Claim Settlement</span>
+              <span style="font-size:0.875rem;color:#34d399;font-weight:600;">72 Hours</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:12px;background:var(--white05);border-radius:8px;">
+              <span style="font-size:0.875rem;color:var(--white70);">Coverage Type</span>
+              <span style="font-size:0.875rem;color:var(--sky);font-weight:600;">Comprehensive</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:12px;background:var(--white05);border-radius:8px;">
+              <span style="font-size:0.875rem;color:var(--white70);">Insurance Partner</span>
+              <span style="font-size:0.875rem;color:var(--white);font-weight:600;">EFU General</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     REVIEWS
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag reveal">Customer Reviews</div>
+      <h2 class="section-title reveal delay-1">Loved by 50,000+<br/>Pakistanis</h2>
+      <div class="glow-divider"></div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">GariGo is absolutely incredible. Booked a car in 2 minutes, drove to Murree, and returned without any issues. The insurance gave me peace of mind the entire trip.</p>
+        <div class="review-author">
+          <div class="review-avatar">AR</div>
+          <div>
+            <div class="review-name">Ahmed Raza</div>
+            <div class="review-role">Lahore, Punjab · Verified Renter</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal delay-1">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">I listed my Civic on GariGo and now earn PKR 65,000 extra every month. The platform handles everything — I just approve bookings from my phone.</p>
+        <div class="review-author">
+          <div class="review-avatar">SK</div>
+          <div>
+            <div class="review-name">Sara Khan</div>
+            <div class="review-role">Karachi, Sindh · Verified Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal delay-2">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">Had a minor accident and the claim was settled in 48 hours. No drama, no running around. GariGo handled everything with EFU. Truly Pakistan's safest rental platform.</p>
+        <div class="review-author">
+          <div class="review-avatar">MQ</div>
+          <div>
+            <div class="review-name">Muhammad Qasim</div>
+            <div class="review-role">Islamabad · Verified Renter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     GPS & TRACKING HIGHLIGHT
+════════════════════════════════════════════ -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag reveal">Real-Time Safety</div>
+      <h2 class="section-title reveal delay-1">Always Know Where<br/>Your Car Is</h2>
+      <p class="section-desc reveal delay-2 mx-auto">Our integrated GPS system provides live tracking, speed monitoring, and instant theft alerts — protecting owners and renters alike.</p>
+    </div>
+
+    <div class="gps-map-mock reveal delay-3">
+      <div class="map-grid"></div>
+      <!-- Animated GPS dots -->
+      <div class="map-dot" style="top:40%;left:35%;"></div>
+      <div class="map-dot" style="top:55%;left:60%;width:12px;height:12px;background:var(--sky);box-shadow:0 0 20px rgba(56,189,248,0.6);animation-delay:1s;"></div>
+      <!-- Route line -->
+      <div class="map-route"></div>
+      <!-- Info overlay -->
+      <div style="position:absolute;top:20px;right:20px;background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:12px;padding:16px 20px;min-width:200px;">
+        <div style="font-size:0.7rem;color:var(--white50);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Live Tracking</div>
+        <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:4px;">Toyota Corolla</div>
+        <div style="font-size:0.8rem;color:var(--white70);">📍 DHA Phase 5, Lahore</div>
+        <div style="display:flex;gap:16px;margin-top:12px;">
+          <div><div style="font-size:1rem;font-weight:700;color:var(--primary);">68</div><div style="font-size:0.7rem;color:var(--white50);">km/h</div></div>
+          <div><div style="font-size:1rem;font-weight:700;color:#34d399;">Safe</div><div style="font-size:0.7rem;color:var(--white50);">Status</div></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:20px;left:20px;">
+        <div class="badge badge-green">● Live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PAYMENT METHODS
+════════════════════════════════════════════ -->
+<section class="section-sm">
+  <div class="container text-center">
+    <div class="section-tag reveal" style="justify-content:center;">Secure Payments</div>
+    <h2 class="section-title reveal delay-1" style="font-size:clamp(1.5rem,3vw,2.5rem);">Pay Any Way You Want</h2>
+    <div class="payment-methods reveal delay-2" style="max-width:800px;margin:40px auto 0;">
+      <div class="payment-card">
+        <span class="payment-logo">📱</span>
+        <div class="payment-name">JazzCash</div>
+        <div class="payment-desc">Instant mobile payment</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-logo">💚</span>
+        <div class="payment-name">EasyPaisa</div>
+        <div class="payment-desc">Telenor wallet</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-logo">💳</span>
+        <div class="payment-name">Visa / Mastercard</div>
+        <div class="payment-desc">All debit & credit cards</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-logo">🏦</span>
+        <div class="payment-name">Bank Transfer</div>
+        <div class="payment-desc">All Pakistani banks</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-logo">💵</span>
+        <div class="payment-name">Cash</div>
+        <div class="payment-desc">At pickup point</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-logo">🔐</span>
+        <div class="payment-name">256-bit SSL</div>
+        <div class="payment-desc">Bank-level security</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA SECTION
+════════════════════════════════════════════ -->
+<section class="section" style="padding-bottom:120px;">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-glow"></div>
+      <div style="position:relative;z-index:1;">
+        <div class="badge badge-red" style="margin:0 auto 24px;width:fit-content;">Limited Time Offer</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,4rem);font-weight:900;margin-bottom:16px;">Ready to Drive Pakistan?</h2>
+        <p style="font-size:1.1rem;color:rgba(255,255,255,0.7);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;">Join 50,000+ Pakistanis who trust GariGo for safe, verified, insured car rentals.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="pages/register.html" class="btn btn-primary btn-lg">Get Started Free</a>
+          <a href="pages/owners.html"   class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);">List Your Car</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div class="nav-logo" style="margin-bottom:16px;">
+          <div class="nav-logo-icon">🚗</div>
+          <span class="nav-logo-text" style="font-size:1.3rem;">Gari<span>Go</span></span>
+        </div>
+        <p class="footer-brand-desc">Pakistan's safest premium car rental platform. Fully insured, GPS-tracked, and verified for your peace of mind.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link">𝕏</a>
+          <a href="#" class="footer-social-link">📘</a>
+          <a href="#" class="footer-social-link">📸</a>
+          <a href="#" class="footer-social-link">▶️</a>
+          <a href="#" class="footer-social-link">💼</a>
+        </div>
+      </div>
+
+      <!-- Platform -->
+      <div>
+        <h4 class="footer-col-title">Platform</h4>
+        <a href="pages/owners.html"  class="footer-link">For Owners</a>
+        <a href="pages/renters.html" class="footer-link">For Renters</a>
+        <a href="pages/booking.html" class="footer-link">Instant Booking</a>
+        <a href="pages/gps.html"     class="footer-link">GPS Tracking</a>
+        <a href="pages/ratings.html" class="footer-link">Ratings</a>
+      </div>
+
+      <!-- Safety -->
+      <div>
+        <h4 class="footer-col-title">Safety</h4>
+        <a href="pages/insurance.html" class="footer-link">Insurance</a>
+        <a href="pages/safety.html"    class="footer-link">Safety Policy</a>
+        <a href="pages/emergency.html" class="footer-link">Emergency</a>
+        <a href="pages/about.html"     class="footer-link">About Us</a>
+        <a href="pages/how-it-works.html" class="footer-link">How It Works</a>
+      </div>
+
+      <!-- Support -->
+      <div>
+        <h4 class="footer-col-title">Support</h4>
+        <a href="pages/support.html"  class="footer-link">Help Center</a>
+        <a href="pages/faq.html"      class="footer-link">FAQ</a>
+        <a href="pages/contact.html"  class="footer-link">Contact Us</a>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="footer-col-title">Legal</h4>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">Cookie Policy</a>
+        <a href="#" class="footer-link">Refund Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 GariGo. All rights reserved. Made with ❤️ in Pakistan.</div>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 256-bit SSL</div>
+        <div class="footer-badge">✅ EFU Insured</div>
+        <div class="footer-badge">📡 GPS Tracked</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════
+     DEMO VIDEO MODAL
+════════════════════════════════════════════ -->
+<div id="demo-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--r-2xl);padding:40px;max-width:600px;width:90%;position:relative;text-align:center;">
+    <button onclick="closeDemo()" style="position:absolute;top:16px;right:16px;background:var(--white10);border:none;color:var(--white);width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer;">✕</button>
+    <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 20px;box-shadow:0 0 40px var(--primary-glow);">▶</div>
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:12px;">GariGo Platform Demo</h3>
+    <p style="color:var(--white70);margin-bottom:24px;">See how GariGo works — from registration to returning your car.</p>
+    <div style="background:var(--dark2);border-radius:var(--r-lg);padding:60px;display:flex;align-items:center;justify-content:center;border:1px solid var(--glass-border);">
+      <span style="color:var(--white50);">🎬 Demo video coming soon</span>
+    </div>
+    <a href="pages/register.html" class="btn btn-primary" style="margin-top:24px;display:inline-flex;">Get Started Instead →</a>
+  </div>
+</div>
+
+<script>
+function openDemo()  { const m = document.getElementById('demo-modal'); m.style.display = 'flex'; }
+function closeDemo() { const m = document.getElementById('demo-modal'); m.style.display = 'none'; }
+</script>
+
+<!-- How-It-Works responsive fix -->
+<style>
+@media (max-width:768px) {
+  .hiw-grid { grid-template-columns: 1fr 1fr !important; }
+  .split-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width:480px) {
+  .hiw-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<!-- Import Map for ES Modules -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+    "postprocessing": "https://unpkg.com/postprocessing@6.36.4/build/index.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

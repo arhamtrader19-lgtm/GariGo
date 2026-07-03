@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Instant Booking — GariGo | Find & Rent Premium Cars</title>
+  <meta name="description" content="Search and book premium cars instantly across Pakistan. Filter by city, price, and car type."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    .search-bar { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--r-full); padding: 8px 16px; display: flex; align-items: center; gap: 16px; max-width: 900px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .search-input-group { flex: 1; border-right: 1px solid var(--white10); padding: 8px; }
+    .search-input-group:last-of-type { border-right: none; }
+    .search-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--white70); margin-bottom: 4px; }
+    .search-input { width: 100%; background: transparent; border: none; color: var(--white); font-size: 1rem; outline: none; padding: 4px 0; }
+    .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+    .car-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--r-xl); overflow: hidden; transition: all 0.3s; }
+    .car-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(220,38,38,0.15); }
+    .car-img { width: 100%; height: 200px; background: var(--dark3); object-fit: cover; }
+    .car-details { padding: 20px; }
+    .car-tags { display: flex; gap: 8px; margin-bottom: 12px; }
+    .car-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+    .car-price { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .car-features { display: flex; gap: 12px; font-size: 0.8rem; color: var(--white70); margin: 16px 0; border-top: 1px solid var(--white10); padding-top: 16px; }
+    @media (max-width: 768px) {
+      .search-bar { flex-direction: column; border-radius: var(--r-xl); gap: 0; }
+      .search-input-group { border-right: none; border-bottom: 1px solid var(--white10); width: 100%; padding: 12px; }
+      .search-input-group:last-of-type { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="renters.html" class="nav-link">Renters</a>
+      <a href="booking.html" class="nav-link active">Book Now</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:120px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2rem,4vw,4rem);">Find Your <span class="gradient-text">Perfect Drive</span></h1>
+    <p class="section-desc reveal delay-1 mx-auto text-center" style="margin-bottom:48px;">5,000+ verified cars ready for instant booking.</p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar reveal delay-2">
+      <div class="search-input-group">
+        <div class="search-label">Location</div>
+        <input type="text" class="search-input" placeholder="City, Airport, or Address" value="Lahore"/>
+      </div>
+      <div class="search-input-group">
+        <div class="search-label">Pickup Date</div>
+        <input type="date" class="search-input" value="2025-07-02"/>
+      </div>
+      <div class="search-input-group">
+        <div class="search-label">Return Date</div>
+        <input type="date" class="search-input" value="2025-07-05"/>
+      </div>
+      <div style="padding:8px;">
+        <button class="btn btn-primary" style="padding:16px 32px;border-radius:30px;width:100%;">Search</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <h2 style="font-size:1.5rem;font-weight:700;">24 Cars Available in Lahore</h2>
+      <select class="form-select" style="width:auto;padding:8px 16px;">
+        <option>Recommended</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Top Rated</option>
+      </select>
+    </div>
+
+    <div class="car-grid">
+      <!-- CAR 1 -->
+      <div class="car-card reveal">
+        <div class="car-img" style="background:linear-gradient(45deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-size:4rem;">🚘</div>
+        <div class="car-details">
+          <div class="car-tags">
+            <span class="badge badge-green" style="font-size:0.6rem;">InstaBook</span>
+            <span class="badge badge-blue" style="font-size:0.6rem;">Top Owner</span>
+          </div>
+          <div class="car-title">Honda Civic Oriel</div>
+          <div style="font-size:0.8rem;color:var(--white70);margin-bottom:12px;">2023 · Automatic · Petrol</div>
+          <div><span class="car-price">PKR 12,000</span> <span style="font-size:0.8rem;color:var(--white50);">/ day</span></div>
+          <div class="car-features">
+            <span>⭐ 4.9 (120 trips)</span>
+            <span>📍 Gulberg</span>
+          </div>
+          <button class="btn btn-outline w-full" onclick="bookCar('Honda Civic')">Book Now</button>
+        </div>
+      </div>
+
+      <!-- CAR 2 -->
+      <div class="car-card reveal delay-1">
+        <div class="car-img" style="background:linear-gradient(45deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-size:4rem;">🚙</div>
+        <div class="car-details">
+          <div class="car-tags">
+            <span class="badge badge-green" style="font-size:0.6rem;">InstaBook</span>
+          </div>
+          <div class="car-title">Toyota Fortuner</div>
+          <div style="font-size:0.8rem;color:var(--white70);margin-bottom:12px;">2024 · Automatic · Diesel</div>
+          <div><span class="car-price">PKR 35,000</span> <span style="font-size:0.8rem;color:var(--white50);">/ day</span></div>
+          <div class="car-features">
+            <span>⭐ 5.0 (45 trips)</span>
+            <span>📍 DHA Phase 5</span>
+          </div>
+          <button class="btn btn-outline w-full" onclick="bookCar('Toyota Fortuner')">Book Now</button>
+        </div>
+      </div>
+
+      <!-- CAR 3 -->
+      <div class="car-card reveal delay-2">
+        <div class="car-img" style="background:linear-gradient(45deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-size:4rem;">🚗</div>
+        <div class="car-details">
+          <div class="car-tags">
+            <span class="badge badge-green" style="font-size:0.6rem;">InstaBook</span>
+          </div>
+          <div class="car-title">Suzuki Alto VXL</div>
+          <div style="font-size:0.8rem;color:var(--white70);margin-bottom:12px;">2022 · Automatic · Petrol</div>
+          <div><span class="car-price">PKR 4,500</span> <span style="font-size:0.8rem;color:var(--white50);">/ day</span></div>
+          <div class="car-features">
+            <span>⭐ 4.7 (210 trips)</span>
+            <span>📍 Johar Town</span>
+          </div>
+          <button class="btn btn-outline w-full" onclick="bookCar('Suzuki Alto')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo. All rights reserved.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+
+<!-- BOOKING MODAL (DEMO) -->
+<div id="booking-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--r-2xl);padding:32px;max-width:500px;width:90%;position:relative;">
+    <button onclick="closeBooking()" style="position:absolute;top:16px;right:16px;background:var(--white10);border:none;color:var(--white);width:36px;height:36px;border-radius:50%;cursor:pointer;">✕</button>
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:8px;">Booking <span id="modal-car-name" class="gradient-text"></span></h3>
+    <p style="color:var(--white70);margin-bottom:24px;font-size:0.9rem;">Sign in to complete your instant booking. Full EFU insurance included.</p>
+    <a href="login.html" class="btn btn-primary w-full" style="margin-bottom:12px;">Sign In to Book</a>
+    <a href="register.html" class="btn btn-outline w-full">Create Account</a>
+  </div>
+</div>
+
+<script>
+function bookCar(name) {
+  document.getElementById('modal-car-name').innerText = name;
+  document.getElementById('booking-modal').style.display = 'flex';
+}
+function closeBooking() {
+  document.getElementById('booking-modal').style.display = 'none';
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

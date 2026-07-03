@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Owners — GariGo | List Your Car & Earn PKR 80K/Month</title>
+  <meta name="description" content="List your car on GariGo and earn up to PKR 80,000 per month. Full EFU insurance, GPS tracker installation, and only verified renters. Join 2,000+ owners today."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="owners.html" class="nav-link active">Owners</a>
+      <a href="renters.html" class="nav-link">Renters</a>
+      <a href="insurance.html" class="nav-link">Insurance</a>
+      <a href="gps.html" class="nav-link">GPS</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">List Your Car</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="owners.html" class="mobile-nav-link">👤 Owners</a>
+  <a href="renters.html" class="mobile-nav-link">🚘 Renters</a>
+  <a href="insurance.html" class="mobile-nav-link">🛡️ Insurance</a>
+  <a href="register.html" class="mobile-nav-link">📋 List Your Car</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="badge badge-red reveal" style="margin:0 auto 20px;width:fit-content;">💰 For Car Owners</div>
+    <h1 class="section-title reveal delay-1" style="font-size:clamp(2.5rem,5vw,5rem);">Turn Your Car Into<br/><span class="gradient-text">PKR 80,000/Month</span></h1>
+    <p class="section-desc reveal delay-2 mx-auto text-center">Join 2,000+ owners who earn passively with GariGo. We handle bookings, insurance, payments — you just approve and collect.</p>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:32px;" class="reveal delay-3">
+      <a href="register.html" class="btn btn-primary btn-lg">List My Car Free →</a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+    </div>
+  </div>
+</div>
+
+<!-- INCOME CALCULATOR -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Earnings Calculator</div>
+    <h2 class="section-title reveal delay-1 text-center">How Much Can You Earn?</h2>
+    <div class="neumorphic reveal delay-2" style="padding:40px;max-width:700px;margin:48px auto 0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Car Type</label>
+          <select class="form-select" onchange="calcEarnings()">
+            <option value="25000">Suzuki Alto (800cc)</option>
+            <option value="35000">Suzuki Swift</option>
+            <option value="45000" selected>Honda City / Civic</option>
+            <option value="60000">Toyota Corolla</option>
+            <option value="80000">Toyota Fortuner / Prado</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Days Available Per Month</label>
+          <select class="form-select" onchange="calcEarnings()" id="days-select">
+            <option value="10">10 days</option>
+            <option value="15">15 days</option>
+            <option value="20" selected>20 days</option>
+            <option value="25">25 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(220,38,38,0.1),rgba(220,38,38,0.05));border:1px solid rgba(220,38,38,0.2);border-radius:var(--r-xl);padding:32px;text-align:center;">
+        <div style="font-size:0.8rem;color:var(--white50);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Estimated Monthly Earnings</div>
+        <div id="earnings-display" style="font-family:var(--font-display);font-size:3.5rem;font-weight:900;color:var(--primary);line-height:1;">PKR 45,000</div>
+        <div style="font-size:0.8rem;color:var(--white50);margin-top:8px;">After GariGo's 15% commission · 20 days × PKR 2,250/day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER FLOW -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Owner Journey</div>
+    <h2 class="section-title reveal delay-1 text-center">From Registration to Earnings</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:48px;">
+      <div class="coverage-card reveal">
+        <div class="coverage-icon">📝</div>
+        <h3 class="coverage-title">1. Register</h3>
+        <p class="coverage-desc">Create your account. Fill in basic details and choose "Car Owner" role.</p>
+      </div>
+      <div class="coverage-card reveal delay-1">
+        <div class="coverage-icon">🪪</div>
+        <h3 class="coverage-title">2. CNIC & License</h3>
+        <p class="coverage-desc">Upload your CNIC and driving license for instant AI-powered verification.</p>
+      </div>
+      <div class="coverage-card reveal delay-2">
+        <div class="coverage-icon">🤳</div>
+        <h3 class="coverage-title">3. Face Verification</h3>
+        <p class="coverage-desc">Quick AI face scan ensures your identity matches your CNIC photo.</p>
+      </div>
+      <div class="coverage-card reveal delay-3">
+        <div class="coverage-icon">🚗</div>
+        <h3 class="coverage-title">4. Register Vehicle</h3>
+        <p class="coverage-desc">Upload vehicle registration, photos, condition report, and inspection certificate.</p>
+      </div>
+      <div class="coverage-card reveal delay-4">
+        <div class="coverage-icon">🛡️</div>
+        <h3 class="coverage-title">5. Insurance Upload</h3>
+        <p class="coverage-desc">Upload existing insurance or get GariGo's EFU policy — auto-activated for every booking.</p>
+      </div>
+      <div class="coverage-card reveal delay-5">
+        <div class="coverage-icon">📡</div>
+        <h3 class="coverage-title">6. GPS Installation</h3>
+        <p class="coverage-desc">Our technician installs GPS tracker at your location — free of charge.</p>
+      </div>
+      <div class="coverage-card reveal">
+        <div class="coverage-icon">✅</div>
+        <h3 class="coverage-title">7. Get Approved</h3>
+        <p class="coverage-desc">Our team reviews your listing within 24 hours and you get a Verified Owner badge.</p>
+      </div>
+      <div class="coverage-card reveal delay-1">
+        <div class="coverage-icon">📋</div>
+        <h3 class="coverage-title">8. List & Earn</h3>
+        <p class="coverage-desc">Set your price and availability. Bookings start coming in. Cash out anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER FEATURES -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Owner Dashboard</div>
+    <h2 class="section-title reveal delay-1 text-center">Powerful Tools for Owners</h2>
+    <div class="features-grid" style="margin-top:48px;">
+      <div class="feature-card reveal"><div class="feature-icon">📊</div><h3 class="feature-title">Analytics Dashboard</h3><p class="feature-desc">Track earnings, bookings, occupancy rate, and car performance in real-time from your dashboard.</p></div>
+      <div class="feature-card reveal delay-1"><div class="feature-icon">💰</div><h3 class="feature-title">Automated Payments</h3><p class="feature-desc">Earnings auto-credited to your bank account within 24 hours of trip completion. No chasing payments.</p></div>
+      <div class="feature-card reveal delay-2"><div class="feature-icon">📡</div><h3 class="feature-title">Live GPS Monitoring</h3><p class="feature-desc">Watch your car live. Speed alerts, route history, and instant theft notifications on your phone.</p></div>
+      <div class="feature-card reveal delay-3"><div class="feature-icon">🛡️</div><h3 class="feature-title">Full EFU Insurance</h3><p class="feature-desc">Your car is insured for every booking. Any accident or theft — EFU covers repairs or full replacement.</p></div>
+      <div class="feature-card reveal delay-4"><div class="feature-icon">👥</div><h3 class="feature-title">Verified Renters Only</h3><p class="feature-desc">Only CNIC-verified, license-checked, background-screened renters can book your car. Zero risk.</p></div>
+      <div class="feature-card reveal delay-5"><div class="feature-icon">📱</div><h3 class="feature-title">Mobile App Control</h3><p class="feature-desc">Approve/reject bookings, track your car, and manage everything from the GariGo app on your phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section"><div class="container"><div class="cta-banner reveal"><div class="cta-glow"></div><div style="position:relative;z-index:1;"><h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:900;margin-bottom:16px;">Ready to Start Earning?</h2><p style="font-size:1.1rem;color:rgba(255,255,255,0.7);margin-bottom:32px;">Join 2,000+ owners already earning with GariGo. Free to list. No monthly fees.</p><a href="register.html" class="btn btn-primary btn-lg">List My Car — It's Free</a></div></div></div></section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo. All rights reserved.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+
+<script>
+const carRates = { 25000:1250, 35000:1750, 45000:2250, 60000:3000, 80000:4000 };
+function calcEarnings() {
+  const carVal = document.querySelector('[onchange="calcEarnings()"]:first-of-type').value;
+  const days   = document.getElementById('days-select').value;
+  const rate   = carRates[carVal] || 2250;
+  const gross  = rate * days;
+  const net    = Math.round(gross * 0.85);
+  document.getElementById('earnings-display').textContent = 'PKR ' + net.toLocaleString('en-PK');
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

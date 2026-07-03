@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — GariGo</title>
+  <meta name="description" content="Learn about GariGo's mission to revolutionize mobility in Pakistan through trust, safety, and technology."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Us</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:60px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,5rem);">Driving Pakistan<br/><span class="gradient-text">Forward</span></h1>
+    <p class="section-desc reveal delay-1 mx-auto text-center" style="max-width:700px;">GariGo is on a mission to democratize car ownership and revolutionize mobility across Pakistan by building a foundation of absolute trust.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="split-grid" style="align-items:center;margin-bottom:80px;">
+      <div class="reveal">
+        <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:16px;">The Problem</h2>
+        <p class="text-muted">For decades, renting a car in Pakistan meant dealing with shady agencies, hidden fees, no insurance, and holding onto original CNICs. It was an industry built on suspicion.</p>
+        <p class="text-muted" style="margin-top:16px;">We decided it was time for a change.</p>
+      </div>
+      <div class="reveal-right">
+        <div style="background:var(--dark3);height:300px;border-radius:var(--r-2xl);display:flex;align-items:center;justify-content:center;border:1px solid var(--glass-border);font-size:4rem;">🏚️</div>
+      </div>
+    </div>
+
+    <div class="split-grid" style="align-items:center;margin-bottom:80px;">
+      <div class="reveal-left" style="order:2;">
+        <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:16px;">The Solution</h2>
+        <p class="text-muted">By partnering with EFU General Insurance and integrating enterprise-grade GPS technology, we removed the risk for car owners. By implementing strict AI identity verification, we removed the friction for renters.</p>
+        <p class="text-muted" style="margin-top:16px;">The result? A seamless, instant, and 100% secure peer-to-peer car rental platform.</p>
+      </div>
+      <div class="reveal" style="order:1;">
+        <div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));height:300px;border-radius:var(--r-2xl);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px var(--primary-glow);font-size:4rem;">🚀</div>
+      </div>
+    </div>
+
+    <div class="text-center reveal" style="margin-top:100px;">
+      <h2 class="section-title">Our Core Values</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:40px;">
+        <div class="glass-card" style="padding:32px;">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🔒</div>
+          <h3 style="margin-bottom:8px;">Safety First</h3>
+          <p style="font-size:0.875rem;color:var(--white70);">We never compromise on the security of our users or their vehicles.</p>
+        </div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🤝</div>
+          <h3 style="margin-bottom:8px;">Trust</h3>
+          <p style="font-size:0.875rem;color:var(--white70);">We build transparent relationships backed by solid technology.</p>
+        </div>
+        <div class="glass-card" style="padding:32px;">
+          <div style="font-size:2.5rem;margin-bottom:16px;">⚡</div>
+          <h3 style="margin-bottom:8px;">Frictionless</h3>
+          <p style="font-size:0.875rem;color:var(--white70);">We believe renting a car should be as easy as calling an Uber.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>

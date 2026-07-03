@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — GariGo | Create Your Free Account</title>
+  <meta name="description" content="Join GariGo free. Verify your CNIC, get instant approval, and start renting or earning with your car across Pakistan today."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<div class="auth-page" style="padding:40px 16px;min-height:100vh;align-items:flex-start;padding-top:60px;">
+  <div class="auth-bg"></div>
+  <a href="../index.html" style="position:fixed;top:24px;left:24px;z-index:100;display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--white70);">← Back to GariGo</a>
+
+  <div class="auth-card" style="max-width:560px;margin:0 auto;">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🚗</div>
+      <h1 class="auth-title">Join GariGo</h1>
+      <p class="auth-subtitle">Create your free account in minutes</p>
+    </div>
+
+    <!-- Role Selection -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;">
+      <button type="button" class="role-btn active" id="role-renter" onclick="selectRole('renter')" style="padding:14px;background:rgba(220,38,38,0.15);border:1.5px solid var(--primary);border-radius:var(--r-md);color:var(--primary);font-weight:600;font-size:0.9rem;transition:all 0.3s;cursor:none;">🚘 I want to Rent</button>
+      <button type="button" class="role-btn"        id="role-owner"  onclick="selectRole('owner')"  style="padding:14px;background:var(--white10);border:1.5px solid var(--glass-border);border-radius:var(--r-md);color:var(--white70);font-weight:600;font-size:0.9rem;transition:all 0.3s;cursor:none;">💰 I want to List</button>
+    </div>
+
+    <form id="register-form" onsubmit="handleRegister(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Ahmed" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Khan" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <div class="form-input-wrapper">
+          <input type="tel" class="form-input" placeholder="+92 300 1234567" required/>
+          <span class="form-input-icon">📱</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="form-input-wrapper">
+          <input type="email" class="form-input" placeholder="ahmed@example.com" required/>
+          <span class="form-input-icon">📧</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">City</label>
+        <select class="form-select">
+          <option value="">Select your city</option>
+          <option>Lahore</option><option>Karachi</option><option>Islamabad</option>
+          <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+          <option>Peshawar</option><option>Quetta</option><option>Sialkot</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrapper">
+          <input type="password" class="form-input" placeholder="Minimum 8 characters" id="reg-pass" required/>
+          <span class="form-input-icon" onclick="toggleRegPw()" style="cursor:none;">👁️</span>
+        </div>
+      </div>
+
+      <!-- Verification Steps Preview -->
+      <div style="background:var(--white05);border:1px solid var(--glass-border);border-radius:var(--r-lg);padding:16px;margin-bottom:20px;">
+        <div style="font-size:0.8rem;font-weight:600;margin-bottom:12px;color:var(--white70);">Verification Required After Registration:</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:#34d399;">✓</span> CNIC Verification</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:#34d399;">✓</span> Driving License</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:#34d399;">✓</span> Phone OTP</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:#34d399;">✓</span> AI Face Verification</div>
+          <div id="owner-extra" style="display:none;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:var(--sky);">+</span> Vehicle Registration</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:var(--sky);">+</span> Insurance Upload</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;"><span style="color:var(--sky);">+</span> GPS Installation</div>
+          </div>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.8rem;color:var(--white70);margin-bottom:20px;cursor:none;">
+        <input type="checkbox" required style="accent-color:var(--primary);margin-top:2px;width:16px;height:16px;flex-shrink:0;"/>
+        I agree to GariGo's <a href="#" style="color:var(--primary);">Terms of Service</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a>. I confirm I am 18+ years old and hold a valid Pakistani driving license.
+      </label>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg" id="reg-btn">Create Free Account 🚗</button>
+    </form>
+
+    <p style="text-align:center;font-size:0.875rem;color:var(--white50);margin-top:24px;">
+      Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600;">Sign In →</a>
+    </p>
+  </div>
+</div>
+
+<script>
+function selectRole(role) {
+  const renter = document.getElementById('role-renter');
+  const owner  = document.getElementById('role-owner');
+  const extra  = document.getElementById('owner-extra');
+  if (role === 'owner') {
+    owner.style.background  = 'rgba(220,38,38,0.15)';
+    owner.style.borderColor = 'var(--primary)';
+    owner.style.color       = 'var(--primary)';
+    renter.style.background  = 'var(--white10)';
+    renter.style.borderColor = 'var(--glass-border)';
+    renter.style.color       = 'var(--white70)';
+    extra.style.display = 'flex';
+  } else {
+    renter.style.background  = 'rgba(220,38,38,0.15)';
+    renter.style.borderColor = 'var(--primary)';
+    renter.style.color       = 'var(--primary)';
+    owner.style.background   = 'var(--white10)';
+    owner.style.borderColor  = 'var(--glass-border)';
+    owner.style.color        = 'var(--white70)';
+    extra.style.display = 'none';
+  }
+}
+function toggleRegPw() {
+  const p = document.getElementById('reg-pass');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+function handleRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('reg-btn');
+  btn.innerHTML = '<div class="spinner"></div> Creating account...';
+  btn.disabled = true;
+  setTimeout(() => {
+    window.location.href = 'dashboard.html';
+  }, 2000);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

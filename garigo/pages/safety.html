@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Safety — GariGo | Pakistan's Safest Platform</title>
+  <meta name="description" content="GariGo employs AI face recognition, CNIC verification, 50-point vehicle inspections, and live GPS to ensure 100% safety for every ride."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="insurance.html" class="nav-link">Insurance</a>
+      <a href="gps.html" class="nav-link">GPS</a>
+      <a href="safety.html" class="nav-link active">Safety</a>
+      <a href="emergency.html" class="nav-link">Emergency</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="insurance.html" class="mobile-nav-link">🛡️ Insurance</a>
+  <a href="gps.html" class="mobile-nav-link">📡 GPS</a>
+  <a href="safety.html" class="mobile-nav-link">🔒 Safety</a>
+  <a href="emergency.html" class="mobile-nav-link">🆘 Emergency</a>
+</div>
+
+<div class="page-header" style="background:linear-gradient(to bottom, rgba(52,211,153,0.08) 0%, transparent 100%);">
+  <div class="page-header-inner">
+    <div class="badge badge-green reveal" style="margin:0 auto 20px;width:fit-content;">🔒 Safety First</div>
+    <h1 class="section-title reveal delay-1" style="font-size:clamp(2.5rem,5vw,5rem);">Built on <span style="color:#34d399;">Trust</span> &<br/>Uncompromising Security</h1>
+    <p class="section-desc reveal delay-2 mx-auto text-center">We verify every user, inspect every car, and monitor every trip. GariGo is Pakistan's safest car rental community.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="split-grid" style="align-items:center;margin-bottom:64px;">
+      <div class="reveal">
+        <h2 class="section-title" style="font-size:2rem;margin-bottom:16px;">AI-Powered Verification</h2>
+        <p class="text-muted" style="margin-bottom:24px;">Every GariGo user undergoes a rigorous 4-step background check before they can rent or list a car.</p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(52,211,153,0.2);color:#34d399;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🪪</span> CNIC NADRA Verification</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(52,211,153,0.2);color:#34d399;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🚗</span> Driving License Check</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(52,211,153,0.2);color:#34d399;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🤳</span> AI Face Match Liveness Check</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(52,211,153,0.2);color:#34d399;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">📱</span> Mobile OTP Authentication</li>
+        </ul>
+      </div>
+      <div class="reveal-right">
+        <div class="glass-card text-center" style="background:rgba(52,211,153,0.05);border-color:rgba(52,211,153,0.2);">
+          <div style="font-size:4rem;margin-bottom:16px;">👤✓</div>
+          <h3 style="margin-bottom:8px;">Identity Verified</h3>
+          <p style="font-size:0.875rem;color:var(--white70);">Zero fake profiles. 100% real people.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-grid" style="align-items:center;margin-bottom:64px;">
+      <div class="reveal-left" style="order:2;">
+        <h2 class="section-title" style="font-size:2rem;margin-bottom:16px;">50-Point Vehicle Inspection</h2>
+        <p class="text-muted" style="margin-bottom:24px;">No car joins GariGo without passing our strict physical and mechanical inspection.</p>
+        <ul style="display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(56,189,248,0.2);color:var(--sky);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🔧</span> Engine & Transmission Health</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(56,189,248,0.2);color:var(--sky);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🛑</span> Brake & Tire Safety Check</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(56,189,248,0.2);color:var(--sky);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">📋</span> Excise Registration Verification</li>
+          <li style="display:flex;align-items:center;gap:12px;"><span style="background:rgba(56,189,248,0.2);color:var(--sky);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;">🧼</span> Cleanliness & Hygiene Standard</li>
+        </ul>
+      </div>
+      <div class="reveal" style="order:1;">
+        <div class="glass-card text-center" style="background:rgba(56,189,248,0.05);border-color:rgba(56,189,248,0.2);">
+          <div style="font-size:4rem;margin-bottom:16px;">🚗✓</div>
+          <h3 style="margin-bottom:8px;">Car Verified</h3>
+          <p style="font-size:0.875rem;color:var(--white70);">Safe, legal, and ready for the road.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo. All rights reserved.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>

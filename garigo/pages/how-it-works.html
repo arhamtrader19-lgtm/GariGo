@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How It Works — GariGo</title>
+  <meta name="description" content="Discover how GariGo connects verified renters with premium cars across Pakistan. A simple, secure 4-step process."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="renters.html" class="nav-link">Renters</a>
+      <a href="owners.html" class="nav-link">Owners</a>
+      <a href="how-it-works.html" class="nav-link active">How It Works</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:80px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4.5rem);">Frictionless<br/><span class="gradient-text">Car Rental</span></h1>
+    <p class="section-desc reveal delay-1 mx-auto text-center">GariGo has reimagined the car rental experience. No paperwork, no hidden fees. Just an app and a car.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="claim-steps reveal delay-2" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      
+      <div class="glass-card text-center" style="padding:40px 20px;">
+        <div style="font-size:3rem;margin-bottom:16px;">📱</div>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px;">1. Sign Up & Verify</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Create an account in 2 minutes. Upload your CNIC and license. Our AI verifies you instantly.</p>
+      </div>
+
+      <div class="glass-card text-center" style="padding:40px 20px;">
+        <div style="font-size:3rem;margin-bottom:16px;">🔍</div>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px;">2. Find the Perfect Car</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Browse 5,000+ verified cars. Filter by price, type, or location. See exactly what you'll pay.</p>
+      </div>
+
+      <div class="glass-card text-center" style="padding:40px 20px;">
+        <div style="font-size:3rem;margin-bottom:16px;">⚡</div>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px;">3. Book & Pay</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Book instantly. Pay securely via JazzCash, card, or bank transfer. Insurance activates automatically.</p>
+      </div>
+
+      <div class="glass-card text-center" style="padding:40px 20px;">
+        <div style="font-size:3rem;margin-bottom:16px;">🛣️</div>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px;">4. Drive & Return</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Pick up your car, enjoy the trip, and return it. Rate your experience to help the community.</p>
+      </div>
+
+    </div>
+
+    <div style="margin-top:80px;text-align:center;" class="reveal">
+      <h2 style="font-family:var(--font-display);font-size:2.5rem;margin-bottom:24px;">Got a Car?</h2>
+      <a href="owners.html" class="btn btn-outline btn-lg">See How Listing Works →</a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insurance — GariGo | Full EFU Coverage on Every Ride</title>
+  <meta name="description" content="GariGo partners with EFU General Insurance to provide comprehensive coverage including theft, accident, fire, flood, and medical emergency on every booking." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="owners.html"   class="nav-link">Owners</a>
+      <a href="renters.html"  class="nav-link">Renters</a>
+      <a href="insurance.html" class="nav-link active">Insurance</a>
+      <a href="gps.html"      class="nav-link">GPS</a>
+      <a href="emergency.html" class="nav-link">Emergency</a>
+      <a href="about.html"    class="nav-link">About</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <a href="login.html"    class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="mobile-nav-link">🏠 Home</a>
+  <a href="owners.html"   class="mobile-nav-link">👤 Owners</a>
+  <a href="renters.html"  class="mobile-nav-link">🚘 Renters</a>
+  <a href="insurance.html" class="mobile-nav-link">🛡️ Insurance</a>
+  <a href="gps.html"      class="mobile-nav-link">📡 GPS</a>
+  <a href="emergency.html" class="mobile-nav-link">🆘 Emergency</a>
+  <a href="support.html"  class="mobile-nav-link">💬 Support</a>
+  <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+    <a href="login.html"    class="btn btn-outline w-full">Sign In</a>
+    <a href="register.html" class="btn btn-primary w-full">Get Started</a>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="badge badge-red reveal" style="margin:0 auto 20px;width:fit-content;">Powered by EFU General Insurance</div>
+    <h1 class="section-title reveal delay-1" style="font-size:clamp(2.5rem,5vw,5rem);">Complete Protection<br/>on <span class="gradient-text">Every Ride</span></h1>
+    <p class="section-desc reveal delay-2 mx-auto text-center">GariGo is the only platform in Pakistan where every booking automatically activates comprehensive EFU insurance — zero paperwork, zero waiting.</p>
+    <div class="glow-divider"></div>
+  </div>
+</div>
+
+<!-- COVERAGE CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">What's Covered</div>
+    <h2 class="section-title reveal delay-1 text-center">Full Spectrum Coverage</h2>
+    <div class="coverage-grid">
+      <div class="coverage-card reveal">
+        <div class="coverage-icon">🚗</div>
+        <h3 class="coverage-title">Theft Coverage</h3>
+        <p class="coverage-desc">Full vehicle theft covered up to PKR 20 lakh. Immediate police report + GariGo claim activates within 24 hours.</p>
+      </div>
+      <div class="coverage-card reveal delay-1">
+        <div class="coverage-icon">💥</div>
+        <h3 class="coverage-title">Accident Coverage</h3>
+        <p class="coverage-desc">Collision, rollover, and damage repair — all covered. Third-party liability up to PKR 5 lakh included.</p>
+      </div>
+      <div class="coverage-card reveal delay-2">
+        <div class="coverage-icon">🔥</div>
+        <h3 class="coverage-title">Fire Coverage</h3>
+        <p class="coverage-desc">Fire damage, electrical faults, and spontaneous combustion — fully covered under EFU comprehensive policy.</p>
+      </div>
+      <div class="coverage-card reveal delay-3">
+        <div class="coverage-icon">🌊</div>
+        <h3 class="coverage-title">Flood & Water</h3>
+        <p class="coverage-desc">Flash floods, heavy rainfall damage, and water submersion — covered with 48-hour claim settlement.</p>
+      </div>
+      <div class="coverage-card reveal delay-4">
+        <div class="coverage-icon">🌍</div>
+        <h3 class="coverage-title">Earthquake</h3>
+        <p class="coverage-desc">Natural disaster coverage including earthquake, landslide, and other Acts of God.</p>
+      </div>
+      <div class="coverage-card reveal delay-5">
+        <div class="coverage-icon">💣</div>
+        <h3 class="coverage-title">Terrorism</h3>
+        <p class="coverage-desc">Optional terrorism & civil commotion cover available as add-on for high-risk zones.</p>
+      </div>
+      <div class="coverage-card reveal">
+        <div class="coverage-icon">🏥</div>
+        <h3 class="coverage-title">Medical Emergency</h3>
+        <p class="coverage-desc">Driver and passenger medical expenses up to PKR 3 lakh per accident. Ambulance costs included.</p>
+      </div>
+      <div class="coverage-card reveal delay-1">
+        <div class="coverage-icon">🚛</div>
+        <h3 class="coverage-title">Roadside Assistance</h3>
+        <p class="coverage-desc">24/7 emergency breakdown, towing up to 50km, fuel delivery, flat tire, and lockout assistance.</p>
+      </div>
+      <div class="coverage-card reveal delay-2">
+        <div class="coverage-icon">⚖️</div>
+        <h3 class="coverage-title">Third Party Liability</h3>
+        <p class="coverage-desc">Property damage and bodily injury to third parties — legally protected up to statutory limits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAIM TIMELINE -->
+<section class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="section-tag reveal text-center" style="justify-content:center;">Claim Process</div>
+    <h2 class="section-title reveal delay-1 text-center">Settle Your Claim<br/>in 6 Easy Steps</h2>
+    <p class="section-desc reveal delay-2 text-center mx-auto">Our streamlined claim process ensures you're back on the road as fast as possible.</p>
+
+    <div class="claim-steps reveal delay-3">
+      <div class="claim-step">
+        <div class="claim-step-circle">🆘</div>
+        <div class="claim-step-label">Step 1<br/>Emergency Safety</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">📸</div>
+        <div class="claim-step-label">Step 2<br/>Document Scene</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">🚔</div>
+        <div class="claim-step-label">Step 3<br/>Police Report</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">📋</div>
+        <div class="claim-step-label">Step 4<br/>EFU Claim Form</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">🔍</div>
+        <div class="claim-step-label">Step 5<br/>Inspection</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">🔧</div>
+        <div class="claim-step-label">Step 6<br/>Repair</div>
+      </div>
+      <div class="claim-step">
+        <div class="claim-step-circle">✅</div>
+        <div class="claim-step-label">Step 7<br/>Settlement</div>
+      </div>
+    </div>
+
+    <!-- Documents Required -->
+    <div style="margin-top:64px;">
+      <h3 class="section-title reveal text-center" style="font-size:1.8rem;margin-bottom:40px;">Documents Required for Claim</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <div class="glass-card reveal" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🪪</div>
+          <div style="font-weight:600;margin-bottom:6px;">CNIC Copy</div>
+          <div style="font-size:0.8rem;color:var(--white70);">Both renter and owner CNIC</div>
+        </div>
+        <div class="glass-card reveal delay-1" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🪪</div>
+          <div style="font-weight:600;margin-bottom:6px;">Driving License</div>
+          <div style="font-size:0.8rem;color:var(--white70);">Valid Pakistani license copy</div>
+        </div>
+        <div class="glass-card reveal delay-2" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🚗</div>
+          <div style="font-weight:600;margin-bottom:6px;">Vehicle Documents</div>
+          <div style="font-size:0.8rem;color:var(--white70);">Registration book (original)</div>
+        </div>
+        <div class="glass-card reveal delay-3" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🚔</div>
+          <div style="font-weight:600;margin-bottom:6px;">FIR / Police Report</div>
+          <div style="font-size:0.8rem;color:var(--white70);">For theft or accident claims</div>
+        </div>
+        <div class="glass-card reveal delay-4" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📸</div>
+          <div style="font-weight:600;margin-bottom:6px;">Accident Photos</div>
+          <div style="font-size:0.8rem;color:var(--white70);">Minimum 5 clear photos</div>
+        </div>
+        <div class="glass-card reveal delay-5" style="padding:20px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📞</div>
+          <div style="font-weight:600;margin-bottom:6px;">GariGo Booking ID</div>
+          <div style="font-size:0.8rem;color:var(--white70);">Booking confirmation number</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY CONTACT -->
+<section class="section">
+  <div class="container text-center">
+    <h2 class="section-title reveal">EFU Emergency Hotline</h2>
+    <div style="font-size:3rem;font-weight:900;color:var(--primary);font-family:var(--font-display);margin:20px 0;" class="reveal delay-1">0800-33-387</div>
+    <p class="section-desc reveal delay-2 mx-auto text-center">Available 24/7. Call immediately after any incident. Our claims team responds within 2 hours.</p>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:32px;" class="reveal delay-3">
+      <a href="tel:080033387" class="btn btn-primary btn-lg">📞 Call EFU Now</a>
+      <a href="emergency.html" class="btn btn-outline btn-lg">View All Emergency Contacts</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <div class="footer-copyright">© 2025 GariGo. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Back to Home</a>
+        <a href="contact.html"  style="font-size:0.875rem;color:var(--white50);">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

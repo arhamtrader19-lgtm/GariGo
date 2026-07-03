@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support — GariGo | Help Center</title>
+  <meta name="description" content="GariGo Support Center. Find help for bookings, accounts, payments, and emergencies."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text y='.9em' font-size='70' x='15'>🚗</text></svg>"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+</head>
+<body>
+<div class="page-transition-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🚗</div><span class="nav-logo-text">Gari<span>Go</span></span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+      <a href="support.html" class="nav-link active">Support</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle">☀️</button>
+      <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header" style="padding-bottom:60px;">
+  <div class="page-header-inner">
+    <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4.5rem);">How Can We <span class="gradient-text">Help?</span></h1>
+    
+    <div class="reveal delay-1" style="max-width:600px;margin:32px auto 0;position:relative;">
+      <input type="text" class="form-input" placeholder="Search for articles, topics, or FAQs..." style="padding:16px 24px;padding-left:48px;border-radius:var(--r-full);font-size:1.1rem;"/>
+      <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--white50);">🔍</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;" class="reveal delay-2">
+      <a href="faq.html" class="glass-card" style="display:block;text-align:center;padding:32px;text-decoration:none;color:inherit;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">❓</div>
+        <h3 style="margin-bottom:8px;">FAQs</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Browse frequently asked questions</p>
+      </a>
+      <a href="emergency.html" class="glass-card" style="display:block;text-align:center;padding:32px;text-decoration:none;color:inherit;border-color:rgba(220,38,38,0.3);background:rgba(220,38,38,0.05);">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🆘</div>
+        <h3 style="margin-bottom:8px;">Emergency Help</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Accidents, breakdowns, and SOS</p>
+      </a>
+      <a href="insurance.html" class="glass-card" style="display:block;text-align:center;padding:32px;text-decoration:none;color:inherit;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🛡️</div>
+        <h3 style="margin-bottom:8px;">Insurance Claims</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">How to file an EFU claim</p>
+      </a>
+      <a href="contact.html" class="glass-card" style="display:block;text-align:center;padding:32px;text-decoration:none;color:inherit;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">📞</div>
+        <h3 style="margin-bottom:8px;">Contact Us</h3>
+        <p style="font-size:0.875rem;color:var(--white70);">Speak to our support team directly</p>
+      </a>
+    </div>
+
+    <div style="margin-top:64px;" class="reveal">
+      <h2 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:24px;">Popular Topics</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:var(--white05);padding:16px;border-radius:var(--r-lg);border:1px solid var(--glass-border);">📄 How to verify my CNIC and License</div>
+        <div style="background:var(--white05);padding:16px;border-radius:var(--r-lg);border:1px solid var(--glass-border);">💰 How owner payouts work</div>
+        <div style="background:var(--white05);padding:16px;border-radius:var(--r-lg);border:1px solid var(--glass-border);">❌ Cancellation and refund policy</div>
+        <div style="background:var(--white05);padding:16px;border-radius:var(--r-lg);border:1px solid var(--glass-border);">📡 How to view live GPS tracking</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="footer-inner"><div class="footer-bottom" style="border-top:1px solid var(--glass-border);padding-top:32px;"><div class="footer-copyright">© 2025 GariGo.</div><a href="../index.html" style="font-size:0.875rem;color:var(--white50);">← Home</a></div></div></footer>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.158.0/build/three.module.js","postprocessing":"https://unpkg.com/postprocessing@6.36.4/build/index.js"}}</script><script type="module" src="../js/main.js"></script>
+</body>
+</html>
